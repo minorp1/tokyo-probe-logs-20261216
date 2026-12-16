@@ -1,0 +1,56 @@
+东京 AnyTLS | 2026-12-16 | UTC+8 | 时间为采样时间
+一、FlClash 快照 work/diag1216/before.json，delay 单位 ms，0 表示测速未成功，未给出原因。
+2026-12-16T10:03:51.650546+08:00 http://cp.cloudflare.com/generate_204 delay=0
+2026-12-16T10:03:57.735137+08:00 https://claude.com/cdn-cgi/trace delay=0
+2026-12-16T10:04:30.258029+08:00 http://cp.cloudflare.com/generate_204 delay=0
+2026-12-16T10:21:03.184364+08:00 https://www.gstatic.com/generate_204 delay=0
+2026-12-16T10:24:28.065456+08:00 https://www.gstatic.com/generate_204 delay=131
+2026-12-16T10:24:37.413429+08:00 https://www.gstatic.com/generate_204 delay=120
+2026-12-16T10:24:43.090522+08:00 https://www.gstatic.com/generate_204 delay=0
+2026-12-16T10:24:43.476946+08:00 https://www.gstatic.com/generate_204 delay=0
+2026-12-16T10:24:44.875603+08:00 https://www.gstatic.com/generate_204 delay=119
+2026-12-16T10:24:46.300853+08:00 https://www.gstatic.com/generate_204 delay=120
+2026-12-16T10:26:01.479881+08:00 https://www.google.com/generate_204 delay=152
+2026-12-16T10:27:05.773099+08:00 https://www.google.com/generate_204 delay=123
+2026-12-16T10:27:59.622644+08:00 https://www.gstatic.com/generate_204 delay=127
+2026-12-16T10:28:02.774582+08:00 https://www.google.com/generate_204 delay=142
+2026-12-16T10:29:01.428744+08:00 https://www.google.com/generate_204 delay=122
+2026-12-16T10:29:40.715282+08:00 https://www.gstatic.com/generate_204 delay=129
+2026-12-16T10:29:54.674562+08:00 https://www.google.com/generate_204 delay=121
+2026-12-16T10:30:53.145944+08:00 https://www.google.com/generate_204 delay=125
+2026-12-16T10:32:05.167785+08:00 https://www.google.com/generate_204 delay=126
+2026-12-16T10:32:55.605748+08:00 https://www.google.com/generate_204 delay=123
+2026-12-16T10:33:53.08059+08:00 https://www.google.com/generate_204 delay=136
+2026-12-16T10:34:40.45185+08:00 https://www.gstatic.com/generate_204 delay=113
+2026-12-16T10:34:52.721903+08:00 https://www.google.com/generate_204 delay=119
+二、上午实时诊断终端输出摘录（来自对话记录，未包含在上述快照内）
+10:36:10 Google delay=0
+10:36:32 Gstatic delay=0
+10:36:40 Gstatic delay=0
+10:37:05 Google delay=0
+10:37:58 Gstatic / Google / Cloudflare / api.ipify.org 代理测速均返回 HTTP Error 504: Gateway Timeout
+10:38:04 启动的复测，直连 TCP：nc: connectx to [redacted] port 443 (tcp) failed: Operation timed out
+10:38:41 Gstatic delay=0
+10:38:59 Google delay=0
+10:39:03 Gstatic delay=141
+10:39:05 本机 TCP 成功，远端 TCP 成功、指纹匹配
+10:39:14–10:39:22 本机 TCP 115/119/124/118 ms，四次指纹均匹配。代理复测 Google、Gstatic、Cloudflare 成功，api.ipify.org 仍返回 504。
+三、双端监测失败轮次及紧邻成功轮次，来自 work/tokyo-20261216/{local,remote}.jsonl。脱敏 JSON 保留在每行时间与来源之后。
+2026-12-16T10:55:30.072+08:00 local {"slot": 27, "ts": 1797389730.07276, "tcp_ms": 114.2, "tls_ms": 314.2, "status": "ok"}
+2026-12-16T10:55:30.009+08:00 remote {"slot": 27, "ts": 1797389730.0098073, "tcp_ms": 103.3, "tls_ms": 104.8, "status": "ok"}
+2026-12-16T10:56:00.053+08:00 local {"slot": 28, "ts": 1797389760.053994, "tcp_ms": 123.3, "tls_ms": 315.5, "status": "ok"}
+2026-12-16T10:56:00.009+08:00 remote {"slot": 28, "ts": 1797389760.0098135, "tcp_ms": null, "tls_ms": null, "status": "tcp_TimeoutError_None"}
+2026-12-16T10:56:30.066+08:00 local {"slot": 29, "ts": 1797389790.066061, "tcp_ms": 113.4, "tls_ms": 269.3, "status": "ok"}
+2026-12-16T10:56:30.003+08:00 remote {"slot": 29, "ts": 1797389790.0039966, "tcp_ms": null, "tls_ms": null, "status": "tcp_TimeoutError_None"}
+2026-12-16T10:57:00.011+08:00 local {"slot": 30, "ts": 1797389820.011111, "tcp_ms": 128.0, "tls_ms": 610.7, "status": "ok"}
+2026-12-16T10:57:00.004+08:00 remote {"slot": 30, "ts": 1797389820.0040088, "tcp_ms": 102.7, "tls_ms": 103.0, "status": "ok"}
+2026-12-16T11:21:30.049+08:00 local {"slot": 79, "ts": 1797391290.049521, "tcp_ms": 134.3, "tls_ms": 283.1, "status": "ok"}
+2026-12-16T11:21:30.009+08:00 remote {"slot": 79, "ts": 1797391290.0098069, "tcp_ms": 99.3, "tls_ms": 100.8, "status": "ok"}
+2026-12-16T11:22:00.073+08:00 local {"slot": 80, "ts": 1797391320.073525, "tcp_ms": 119.4, "tls_ms": 261.4, "status": "ok"}
+2026-12-16T11:22:00.000+08:00 remote {"slot": 80, "ts": 1797391320.0002463, "tcp_ms": null, "tls_ms": null, "status": "tcp_TimeoutError_None"}
+2026-12-16T11:22:30.074+08:00 local {"slot": 81, "ts": 1797391350.0740778, "tcp_ms": 109.4, "tls_ms": 262.2, "status": "ok"}
+2026-12-16T11:22:30.003+08:00 remote {"slot": 81, "ts": 1797391350.0039616, "tcp_ms": null, "tls_ms": null, "status": "tcp_TimeoutError_None"}
+2026-12-16T11:23:00.072+08:00 local {"slot": 82, "ts": 1797391380.072852, "tcp_ms": 123.5, "tls_ms": 267.0, "status": "ok"}
+2026-12-16T11:23:00.003+08:00 remote {"slot": 82, "ts": 1797391380.0039873, "tcp_ms": null, "tls_ms": null, "status": "tcp_TimeoutError_None"}
+2026-12-16T11:23:30.065+08:00 local {"slot": 83, "ts": 1797391410.065471, "tcp_ms": 112.2, "tls_ms": 279.7, "status": "ok"}
+2026-12-16T11:23:30.004+08:00 remote {"slot": 83, "ts": 1797391410.0040052, "tcp_ms": 97.2, "tls_ms": 98.5, "status": "ok"}
