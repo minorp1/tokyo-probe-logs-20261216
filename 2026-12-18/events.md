@@ -80,3 +80,6 @@
 | local | 18:32:30 | 59919665 | direct_tcp=OSError, proxy_http=curl_35, control_http=curl_6, exit_check=curl_6, retry_http=curl_35 |
 | local | 18:33:00 | 59919666 | direct_tcp=OSError, proxy_http=curl_35, control_http=curl_6, exit_check=curl_6, retry_http=curl_35 |
 | local | 18:33:30 | 59919667 | direct_tcp=OSError, proxy_http=curl_35, control_http=curl_6, exit_check=curl_6, retry_http=curl_35 |
+| remote | 16:53:30 | 59919467 | direct_tcp=TimeoutError |
+| remote | 17:19:30 | 59919519 | direct_tcp=TimeoutError |
+| remote | 17:44:30 | 59919569 | direct_tcp=TimeoutError |
